@@ -1,0 +1,17 @@
+node_modules/
+
+# Sensitive local request headers / cookies
+variant-specs-request-headers.txt
+
+# Downloaded assets
+brands_logos/
+models_images/
+generations_images/
+
+# Transient scraper state
+*.ndjson
+*-progress.json
+*.backup.json
+
+# OS / editor noise
+.DS_Store

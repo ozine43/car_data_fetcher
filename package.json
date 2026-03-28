@@ -1,0 +1,20 @@
+{
+  "name": "car_data_fetcher",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch:brands": "node fetch-brands.mjs",
+    "download:brand-images": "node download-brand-images.mjs",
+    "fetch:models": "node fetch-models.mjs",
+    "download:model-images": "node download-model-images.mjs",
+    "fetch:generations": "node fetch-generations.mjs",
+    "download:generation-images": "node download-generation-images.mjs",
+    "fetch:variants": "node fetch-variants.mjs",
+    "fetch:variant-specs": "node fetch-variant-specs.mjs",
+    "normalize:variants": "node normalize-variants.mjs"
+  },
+  "dependencies": {
+    "cheerio": "^1.1.2"
+  }
+}
