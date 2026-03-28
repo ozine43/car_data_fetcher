@@ -24,10 +24,10 @@ Genel sira su sekildedir:
 3. `models.json` uret
 4. model gorsellerini indir
 5. `generations.json` uret
-6. generation gorsellerini indir
-7. `variants.json` uret
-8. `variant_specs.json` uret
-9. gerekirse `variants.json` verisini normalize et
+6. `variants.json` uret
+7. `variant_specs.json` uret
+8. `variants.json` verisini normalize et
+9. generation gorsellerini indir
 
 ## Scriptler
 
@@ -175,40 +175,7 @@ Opsiyonel env:
 - `GENERATION_RESET=1`
 - `GENERATION_CHECKPOINT_INTERVAL=25`
 
-### 6. Generation gorselleri
-
-Komut:
-
-```bash
-npm run download:generation-images
-```
-
-Girdi:
-
-- `generations.json`
-
-Cikti klasoru:
-
-- `generations_images/`
-
-Davranis:
-
-- bu script yalnizca normalize edilmis `generations.json` ile calisir
-- her generation kaydinda dolu bir `images[]` array bekler
-- `images` yoksa veya bossa isleme baslamaz ve once `npm run normalize:variants` calistirman gerektigini soyler
-- relative path korunur
-
-Ornek:
-
-- `generations_images/f49/Abarth-124-GT_thumb.jpg`
-- `generations_images/f49/Abarth-124-GT.jpg`
-
-Opsiyonel env:
-
-- `GENERATION_IMAGE_LIMIT=10`
-- `GENERATION_IMAGE_OVERWRITE=1`
-
-### 7. Variant listesi
+### 6. Variant listesi
 
 Komut:
 
@@ -258,7 +225,7 @@ Opsiyonel env:
 - `VARIANT_RESET=1`
 - `VARIANT_CHECKPOINT_INTERVAL=25`
 
-### 8. Variant specs
+### 7. Variant specs
 
 Komut:
 
@@ -303,7 +270,7 @@ Opsiyonel env:
 - `VARIANT_SPECS_COOKIE='...'`
 - `AUTO_DATA_COOKIE='...'`
 
-### 9. Variant verisini normalize et
+### 8. Variant verisini normalize et
 
 Komut:
 
@@ -367,6 +334,39 @@ Normalize edilmis `generations.json` ornegi:
 ]
 ```
 
+### 9. Generation gorselleri
+
+Komut:
+
+```bash
+npm run download:generation-images
+```
+
+Girdi:
+
+- `generations.json`
+
+Cikti klasoru:
+
+- `generations_images/`
+
+Davranis:
+
+- bu script yalnizca normalize edilmis `generations.json` ile calisir
+- her generation kaydinda dolu bir `images[]` array bekler
+- `images` yoksa veya bossa isleme baslamaz ve once `npm run normalize:variants` calistirman gerektigini soyler
+- relative path korunur
+
+Ornek:
+
+- `generations_images/f49/Abarth-124-GT_thumb.jpg`
+- `generations_images/f49/Abarth-124-GT.jpg`
+
+Opsiyonel env:
+
+- `GENERATION_IMAGE_LIMIT=10`
+- `GENERATION_IMAGE_OVERWRITE=1`
+
 ## Onerilen Calistirma Sirasi
 
 Tam akis icin:
@@ -378,10 +378,10 @@ npm run download:brand-images
 npm run fetch:models
 npm run download:model-images
 npm run fetch:generations
-npm run download:generation-images
 npm run fetch:variants
 npm run fetch:variant-specs
 npm run normalize:variants
+npm run download:generation-images
 ```
 
 ## Test Icin Kismi Calistirma
@@ -415,5 +415,6 @@ VARIANT_SPECS_RESET=1 npm run fetch:variant-specs
 - `variants.json` scrape sonrasi ham formatta olabilir. Tuketim icin `normalize:variants` adimi tavsiye edilir.
 - `variant_specs.json` icin header/cookie ihtiyaci olabilir.
 - Model image downloader sadece full image indirir.
+- Generation image downloader `normalize:variants` sonrasi calistirilmalidir.
 - Generation image downloader thumb ve full image birlikte indirir.
 - Brand logo downloader URL'deki orijinal dosya adini kullanir.
